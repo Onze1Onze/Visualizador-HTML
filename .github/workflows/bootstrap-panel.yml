@@ -1,0 +1,33 @@
+name: Publish Outro Lado HTML display
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap/visualizador.*"
+
+permissions:
+  contents: write
+
+jobs:
+  restore-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore sources, validate and publish
+        run: |
+          set -euo pipefail
+          cat .bootstrap/visualizador.* | base64 --decode > /tmp/visualizador.tar.xz
+          xz --test /tmp/visualizador.tar.xz
+          tar -xJf /tmp/visualizador.tar.xz -C .
+          rm -rf .bootstrap
+          rm -f .github/workflows/bootstrap-panel.yml
+          npm test
+          npm run check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Outro Lado HTML display extension"
+          git push origin HEAD:main
