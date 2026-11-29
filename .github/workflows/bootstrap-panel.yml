@@ -1,14 +1,10 @@
 name: Publish Outro Lado HTML display
-
 on:
   push:
     branches: [main]
-    paths:
-      - ".bootstrap/visualizador.*"
-
+    paths: [".bootstrap/visualizador.*"]
 permissions:
   contents: write
-
 jobs:
   restore-and-test:
     runs-on: ubuntu-latest
@@ -19,11 +15,9 @@ jobs:
       - name: Restore sources, validate and publish
         run: |
           set -euo pipefail
-          cat .bootstrap/visualizador.* | base64 --decode > /tmp/visualizador.tar.xz
+          cat .bootstrap/visualizador.01 .bootstrap/visualizador.02 .bootstrap/visualizador.03 .bootstrap/visualizador.04 .bootstrap/visualizador.05 .bootstrap/visualizador.06 .bootstrap/visualizador.07 | base64 --decode > /tmp/visualizador.tar.xz
           xz --test /tmp/visualizador.tar.xz
-          tar -xJf /tmp/visualizador.tar.xz -C .
-          rm -rf .bootstrap
-          rm -f .github/workflows/bootstrap-panel.yml
+          tar --exclude="./.github" -xJf /tmp/visualizador.tar.xz -C .
           npm test
           npm run check
           git config user.name "github-actions[bot]"
