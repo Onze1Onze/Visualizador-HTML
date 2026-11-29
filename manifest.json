@@ -1,0 +1,16 @@
+{
+  "name": "Outro Lado — Painel de Exibição",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "O Mestre publica documentos HTML interativos para exibição sincronizada aos jogadores.",
+  "author": "Onze1Onze",
+  "icon": "https://rawcdn.githack.com/Onze1Onze/Visualizador-HTML/main/icon.svg",
+  "background_url": "https://rawcdn.githack.com/Onze1Onze/Visualizador-HTML/main/background.html",
+  "action": {
+    "title": "Painel de Exibição",
+    "icon": "https://rawcdn.githack.com/Onze1Onze/Visualizador-HTML/main/icon.svg",
+    "popover": "https://rawcdn.githack.com/Onze1Onze/Visualizador-HTML/main/index.html",
+    "width": 1120,
+    "height": 820
+  }
+}
